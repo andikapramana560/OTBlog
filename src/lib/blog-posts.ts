@@ -32,7 +32,7 @@ const posts: BlogPost[] = [
 <p class="leading-relaxed">As therapists, we can guide our clients to focus on the sensations—the feel of the clay, the pressure of their hands, the temperature changes—as a mindfulness practice. This can be a powerful tool for self-regulation and emotional-awareness.</p>
     `,
     image: findImage('blog-1'),
-    source: 'American Occupational Therapy Association. (2020). OT Practice Framework.',
+    sources: ['American Occupational Therapy Association. (2020). OT Practice Framework.'],
   },
   {
     slug: 'gardening-for-the-mind',
@@ -54,7 +54,7 @@ const posts: BlogPost[] = [
 <p class="leading-relaxed">For many, watching something they've nurtured grow and flourish provides a powerful sense of accomplishment and purpose. It's a living metaphor for growth and resilience.</p>
     `,
     image: findImage('blog-4'),
-    source: 'Horticultural Therapy Institute. (n.d.). What is Horticultural Therapy?',
+    sources: ['Horticultural Therapy Institute. (n.d.). What is Horticultural Therapy?'],
   },
   {
     slug: 'the-role-of-play-in-pediatric-ot',
@@ -76,7 +76,7 @@ const posts: BlogPost[] = [
 <p class="leading-relaxed">The magic of using play in therapy is that it's intrinsically motivating. Children are more likely to engage in challenging tasks and persist through frustration when the activity is fun. This builds not only their skills but also their self-esteem and resilience. An OT's job is to be a "play master," skillfully guiding the session to ensure it is both therapeutic and enjoyable.</p>
     `,
     image: findImage('blog-3'),
-    source: 'Bundy, A. C. (2002). Play theory and research. In Play as a medium for therapy.',
+    sources: ['Bundy, A. C. (2002). Play theory and research. In Play as a medium for therapy.'],
   },
 ];
 

@@ -9,7 +9,7 @@ import type { BlogPost } from "@/lib/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Loader2, Calendar as CalendarIcon } from "lucide-react";
+import { Loader2, Calendar as CalendarIcon, PlusCircle, XCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
@@ -27,7 +27,28 @@ export function PostForm({ post }: { post?: BlogPost }) {
   const [date, setDate] = useState<Date | undefined>(
     post ? new Date(post.date) : new Date()
   );
+  const [sources, setSources] = useState<string[]>(post?.sources || ['']);
   const { toast } = useToast();
+
+  const handleSourceChange = (index: number, value: string) => {
+    const newSources = [...sources];
+    newSources[index] = value;
+    setSources(newSources);
+  };
+
+  const addSource = () => {
+    setSources([...sources, '']);
+  };
+
+  const removeSource = (index: number) => {
+    if (sources.length > 1) {
+      const newSources = sources.filter((_, i) => i !== index);
+      setSources(newSources);
+    } else {
+      // If it's the last one, just clear it
+      setSources(['']);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,9 +107,33 @@ export function PostForm({ post }: { post?: BlogPost }) {
             <Label htmlFor="image" className="text-base">Picture URL</Label>
             <Input id="image" defaultValue={post?.image.src} placeholder="https://example.com/image.jpg" required className="text-base" />
           </div>
-          <div className="space-y-2">
-              <Label htmlFor="source" className="text-base">Relevant Source</Label>
-              <Input id="source" defaultValue={post?.source || ''} placeholder="e.g. Book, article, or URL" className="text-base" />
+          <div className="space-y-4">
+            <Label className="text-base">Relevant Sources</Label>
+            {sources.map((source, index) => (
+              <div key={index} className="flex items-center gap-2">
+                <Input
+                  name={`source-${index}`}
+                  value={source}
+                  onChange={(e) => handleSourceChange(index, e.target.value)}
+                  placeholder="e.g. Book, article, or URL"
+                  className="text-base"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => removeSource(index)}
+                  className="text-destructive hover:text-destructive"
+                  aria-label="Remove source"
+                >
+                  <XCircle className="h-5 w-5" />
+                </Button>
+              </div>
+            ))}
+            <Button type="button" variant="outline" size="sm" onClick={addSource}>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              Add Source
+            </Button>
           </div>
           <div className="space-y-2">
             <Label htmlFor="content" className="text-base">Content</Label>

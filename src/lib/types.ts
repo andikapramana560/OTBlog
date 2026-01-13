@@ -9,5 +9,5 @@ export type BlogPost = {
     src: string;
     hint: string;
   };
-  source?: string;
+  sources?: string[];
 };

@@ -41,10 +41,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
 
-      {post.source && (
+      {post.sources && post.sources.length > 0 && (
         <div className="mt-8 pt-6 border-t border-border">
-            <h4 className="font-headline text-lg font-semibold mb-2">Source</h4>
-            <p className="text-sm text-muted-foreground italic">{post.source}</p>
+            <h4 className="font-headline text-lg font-semibold mb-4">Sources</h4>
+            <ul className="space-y-2 list-disc list-inside text-sm text-muted-foreground italic">
+              {post.sources.map((source, index) => (
+                <li key={index}>{source}</li>
+              ))}
+            </ul>
         </div>
       )}
     </article>
