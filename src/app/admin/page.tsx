@@ -10,17 +10,20 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PlusCircle, Edit, Trash2 } from "lucide-react";
+import { getDictionary } from "@/lib/get-dictionary";
+import type { Locale } from "@/i18n-config";
 
-export default async function AdminDashboard() {
+export default async function AdminDashboard({ params }: { params: { lang: Locale }}) {
   const posts = await getPosts();
+  const dictionary = await getDictionary(params.lang);
 
   return (
     <div>
       <div className="mb-6 flex justify-end">
         <Button asChild>
-          <Link href="/admin/new">
+          <Link href={`/${params.lang}/admin/new`}>
             <PlusCircle className="mr-2 h-4 w-4" />
-            New Post
+            {dictionary.admin.newPost}
           </Link>
         </Button>
       </div>
@@ -28,9 +31,9 @@ export default async function AdminDashboard() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Title</TableHead>
-              <TableHead className="hidden md:table-cell">Date</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>{dictionary.admin.table.title}</TableHead>
+              <TableHead className="hidden md:table-cell">{dictionary.admin.table.date}</TableHead>
+              <TableHead className="text-right">{dictionary.admin.table.actions}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -40,7 +43,7 @@ export default async function AdminDashboard() {
                 <TableCell className="hidden md:table-cell">{post.date}</TableCell>
                 <TableCell className="text-right space-x-2">
                   <Button variant="ghost" size="icon" asChild>
-                    <Link href={`/admin/edit/${post.slug}`}>
+                    <Link href={`/${params.lang}/admin/edit/${post.slug}`}>
                       <Edit className="h-4 w-4" />
                       <span className="sr-only">Edit</span>
                     </Link>

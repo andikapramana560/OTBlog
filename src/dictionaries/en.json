@@ -1,0 +1,77 @@
+{
+    "header": {
+        "admin": "Admin"
+    },
+    "footer": {
+        "tagline": "Built with care for a calmer mind."
+    },
+    "home": {
+        "title": "Your Space for Wellness",
+        "subtitle": "Discover articles, tips, and stories on occupational therapy to help you live a fuller, more balanced life.",
+        "searchPlaceholder": "Search for articles...",
+        "noArticles": "No articles found for",
+        "tryAnotherSearch": "Try another search."
+    },
+    "blog": {
+        "by": "By",
+        "sources": "Sources"
+    },
+    "login": {
+        "title": "Admin Login",
+        "description": "Enter your credentials to manage blog posts.",
+        "email": "Email",
+        "password": "Password",
+        "loginButton": "Log in",
+        "demoHint": "(This is a demo. Click login to continue.)"
+    },
+    "admin": {
+        "dashboard": "Admin Dashboard",
+        "logout": "Log out",
+        "newPost": "New Post",
+        "editPost": "Edit Post",
+        "table": {
+            "title": "Title",
+            "date": "Date",
+            "actions": "Actions"
+        }
+    },
+    "postForm": {
+        "title": {
+            "label": "Title",
+            "placeholder": "Your amazing blog post title"
+        },
+        "author": {
+            "label": "Author",
+            "placeholder": "The author's name"
+        },
+        "date": {
+            "label": "Publication Date",
+            "placeholder": "Pick a date"
+        },
+        "picture": {
+            "label": "Picture URL",
+            "placeholder": "https://example.com/image.jpg"
+        },
+        "sources": {
+            "label": "Relevant Sources",
+            "placeholder": "e.g. Book, article, or URL",
+            "add": "Add Source",
+            "removeAriaLabel": "Remove source"
+        },
+        "content": {
+            "label": "Content",
+            "placeholder": "Write your content here...",
+            "hint": "For rich content, you can use HTML tags like `<h3 class=\"font-headline ...\">` for subheadings or `<ul class=\"list-disc ...\">` for lists."
+        },
+        "buttons": {
+            "create": "Create Post",
+            "update": "Update Post",
+            "cancel": "Cancel"
+        },
+        "toast": {
+            "postCreatedTitle": "Post Created!",
+            "postUpdatedTitle": "Post Updated!",
+            "postSaved": "Your changes have been saved (simulation)."
+        }
+    }
+}

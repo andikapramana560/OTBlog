@@ -1,15 +1,20 @@
 import { getPost } from '@/lib/blog-posts';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import type { Locale } from '@/i18n-config';
+import { getDictionary } from '@/lib/get-dictionary';
+
 
 type BlogPostPageProps = {
   params: {
     slug: string;
+    lang: Locale;
   };
 };
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const post = await getPost(params.slug);
+  const dictionary = await getDictionary(params.lang);
 
   if (!post) {
     notFound();
@@ -22,7 +27,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl text-primary-foreground">
           {post.title}
         </h1>
-        <p className="mt-4 text-muted-foreground">By {post.author}</p>
+        <p className="mt-4 text-muted-foreground">{dictionary.blog.by} {post.author}</p>
       </div>
       
       <div className="relative my-8 h-64 md:h-96 w-full overflow-hidden rounded-xl shadow-lg">
@@ -43,7 +48,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {post.sources && post.sources.length > 0 && (
         <div className="mt-8 pt-6 border-t border-border">
-            <h4 className="font-headline text-lg font-semibold mb-4">Sources</h4>
+            <h4 className="font-headline text-lg font-semibold mb-4">{dictionary.blog.sources}</h4>
             <ul className="space-y-2 list-disc list-inside text-sm text-muted-foreground italic">
               {post.sources.map((source, index) => (
                 <li key={index}>{source}</li>

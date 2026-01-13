@@ -1,0 +1,77 @@
+{
+    "header": {
+        "admin": "Admin"
+    },
+    "footer": {
+        "tagline": "Dibuat dengan cermat untuk pikiran yang lebih tenang."
+    },
+    "home": {
+        "title": "Ruang Anda untuk Kesejahteraan",
+        "subtitle": "Temukan artikel, kiat, dan cerita tentang terapi okupasi untuk membantu Anda menjalani hidup yang lebih penuh dan seimbang.",
+        "searchPlaceholder": "Cari artikel...",
+        "noArticles": "Tidak ada artikel yang ditemukan untuk",
+        "tryAnotherSearch": "Coba pencarian lain."
+    },
+    "blog": {
+        "by": "Oleh",
+        "sources": "Sumber"
+    },
+    "login": {
+        "title": "Login Admin",
+        "description": "Masukkan kredensial Anda untuk mengelola postingan blog.",
+        "email": "Email",
+        "password": "Kata Sandi",
+        "loginButton": "Masuk",
+        "demoHint": "(Ini adalah demo. Klik masuk untuk melanjutkan.)"
+    },
+    "admin": {
+        "dashboard": "Dasbor Admin",
+        "logout": "Keluar",
+        "newPost": "Postingan Baru",
+        "editPost": "Edit Postingan",
+        "table": {
+            "title": "Judul",
+            "date": "Tanggal",
+            "actions": "Aksi"
+        }
+    },
+    "postForm": {
+        "title": {
+            "label": "Judul",
+            "placeholder": "Judul postingan blog Anda yang luar biasa"
+        },
+        "author": {
+            "label": "Penulis",
+            "placeholder": "Nama penulis"
+        },
+        "date": {
+            "label": "Tanggal Publikasi",
+            "placeholder": "Pilih tanggal"
+        },
+        "picture": {
+            "label": "URL Gambar",
+            "placeholder": "https://contoh.com/gambar.jpg"
+        },
+        "sources": {
+            "label": "Sumber Relevan",
+            "placeholder": "contoh: Buku, artikel, atau URL",
+            "add": "Tambah Sumber",
+            "removeAriaLabel": "Hapus sumber"
+        },
+        "content": {
+            "label": "Konten",
+            "placeholder": "Tulis konten Anda di sini...",
+            "hint": "Untuk konten kaya, Anda dapat menggunakan tag HTML seperti `<h3 class=\"font-headline ...\">` untuk subjudul atau `<ul class=\"list-disc ...\">` untuk daftar."
+        },
+        "buttons": {
+            "create": "Buat Postingan",
+            "update": "Perbarui Postingan",
+            "cancel": "Batal"
+        },
+        "toast": {
+            "postCreatedTitle": "Postingan Dibuat!",
+            "postUpdatedTitle": "Postingan Diperbarui!",
+            "postSaved": "Perubahan Anda telah disimpan (simulasi)."
+        }
+    }
+}
