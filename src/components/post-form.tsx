@@ -88,7 +88,7 @@ export function PostForm({ post }: { post?: BlogPost }) {
           </div>
           <div className="space-y-2">
               <Label htmlFor="source" className="text-base">Relevant Source</Label>
-              <Input id="source" defaultValue={post?.source} placeholder="e.g. Book, article, or URL" className="text-base" />
+              <Input id="source" defaultValue={post?.source || ''} placeholder="e.g. Book, article, or URL" className="text-base" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="content" className="text-base">Content</Label>
