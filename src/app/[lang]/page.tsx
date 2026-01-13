@@ -1,6 +1,3 @@
-// This file is the new home page.
-// The old src/app/page.tsx has been moved here.
-
 "use client";
 
 import { useState, useEffect, useTransition } from 'react';
@@ -17,7 +14,8 @@ import { getDictionary } from '@/lib/get-dictionary-client';
 import type { Locale } from '@/i18n-config';
 
 
-export default function Home({ params: { lang } }: { params: { lang: Locale } }) {
+export default function Home({ params }: { params: { lang: Locale } }) {
+  const { lang } = params;
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isPending, startTransition] = useTransition();
