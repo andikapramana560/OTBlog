@@ -8,9 +8,13 @@ import { Button } from "@/components/ui/button";
 import type { BlogPost } from "@/lib/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { Loader2 } from "lucide-react";
+import { useState, useTransition } from "react";
+import { Loader2, Calendar as CalendarIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 // Mock action to simulate network delay
 async function mockSubmit() {
@@ -20,6 +24,9 @@ async function mockSubmit() {
 export function PostForm({ post }: { post?: BlogPost }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const [date, setDate] = useState<Date | undefined>(
+    post ? new Date(post.date) : new Date()
+  );
   const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -43,9 +50,37 @@ export function PostForm({ post }: { post?: BlogPost }) {
             <Label htmlFor="title" className="text-base">Title</Label>
             <Input id="title" defaultValue={post?.title} placeholder="Your amazing blog post title" required className="text-base" />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="author" className="text-base">Author</Label>
-            <Input id="author" defaultValue={post?.author} placeholder="The author's name" required className="text-base" />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label htmlFor="author" className="text-base">Author</Label>
+              <Input id="author" defaultValue={post?.author} placeholder="The author's name" required className="text-base" />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="date" className="text-base">Publication Date</Label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant={"outline"}
+                    className={cn(
+                      "w-full justify-start text-left font-normal text-base md:text-sm",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {date ? format(date, "PPP") : <span>Pick a date</span>}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+               <Input type="hidden" name="date" value={date ? format(date, 'yyyy-MM-dd') : ''} />
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="image" className="text-base">Picture URL</Label>
