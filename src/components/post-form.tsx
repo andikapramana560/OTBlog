@@ -44,6 +44,14 @@ export function PostForm({ post }: { post?: BlogPost }) {
             <Input id="title" defaultValue={post?.title} placeholder="Your amazing blog post title" required className="text-base" />
           </div>
           <div className="space-y-2">
+            <Label htmlFor="author" className="text-base">Author</Label>
+            <Input id="author" defaultValue={post?.author} placeholder="The author's name" required className="text-base" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="image" className="text-base">Picture URL</Label>
+            <Input id="image" defaultValue={post?.image.src} placeholder="https://example.com/image.jpg" required className="text-base" />
+          </div>
+          <div className="space-y-2">
             <Label htmlFor="content" className="text-base">Content</Label>
             <Textarea
               id="content"
