@@ -1,0 +1,45 @@
+import { getPost } from '@/lib/blog-posts';
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+
+type BlogPostPageProps = {
+  params: {
+    slug: string;
+  };
+};
+
+export default async function BlogPostPage({ params }: BlogPostPageProps) {
+  const post = await getPost(params.slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  return (
+    <article className="container max-w-3xl py-8 md:py-12">
+      <div className="mb-8 text-center">
+        <p className="mb-2 text-sm text-muted-foreground">{post.date}</p>
+        <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl text-primary-foreground">
+          {post.title}
+        </h1>
+        <p className="mt-4 text-muted-foreground">By {post.author}</p>
+      </div>
+      
+      <div className="relative my-8 h-64 md:h-96 w-full overflow-hidden rounded-xl shadow-lg">
+        <Image 
+          src={post.image.src} 
+          alt={post.title} 
+          fill 
+          className="object-cover" 
+          priority
+          data-ai-hint={post.image.hint}
+        />
+      </div>
+
+      <div 
+        className="mx-auto max-w-none space-y-6 text-lg text-foreground/90"
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
+    </article>
+  );
+}
