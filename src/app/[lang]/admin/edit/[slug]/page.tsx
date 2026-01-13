@@ -5,7 +5,7 @@ import { getDictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/i18n-config";
 
 export default async function EditPostPage({ params }: { params: { slug: string, lang: Locale } }) {
-  const post = await getPost(params.slug);
+  const post = await getPost(params.lang, params.slug);
   const dictionary = await getDictionary(params.lang);
 
   if (!post) {

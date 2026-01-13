@@ -14,7 +14,7 @@ import { getDictionary } from "@/lib/get-dictionary";
 import type { Locale } from "@/i18n-config";
 
 export default async function AdminDashboard({ params }: { params: { lang: Locale }}) {
-  const posts = await getPosts();
+  const posts = await getPosts(params.lang);
   const dictionary = await getDictionary(params.lang);
 
   return (

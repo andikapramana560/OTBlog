@@ -27,7 +27,7 @@ export default function Home({ params: { lang } }: { params: { lang: Locale } })
 
   useEffect(() => {
     setIsLoading(true);
-    getPosts().then(initialPosts => {
+    getPosts(lang).then(initialPosts => {
       setPosts(initialPosts);
       setIsLoading(false);
     });
@@ -38,7 +38,7 @@ export default function Home({ params: { lang } }: { params: { lang: Locale } })
     const query = e.target.value;
     setSearchQuery(query);
     startTransition(() => {
-      getPosts(query).then(filteredPosts => {
+      getPosts(lang, query).then(filteredPosts => {
         setPosts(filteredPosts);
       });
     });

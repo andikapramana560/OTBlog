@@ -7,6 +7,7 @@ export const getDictionary = async (locale: string) => {
         const dictionary = await import(`@/dictionaries/${locale}.json`);
         return dictionary.default;
     } catch (error) {
+        // Fallback to English if the locale is not found
         const dictionary = await import(`@/dictionaries/en.json`);
         return dictionary.default;
     }

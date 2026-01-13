@@ -13,7 +13,7 @@ type BlogPostPageProps = {
 };
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = await getPost(params.slug);
+  const post = await getPost(params.lang, params.slug);
   const dictionary = await getDictionary(params.lang);
 
   if (!post) {
