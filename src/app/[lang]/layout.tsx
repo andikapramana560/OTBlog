@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { i18n, type Locale } from '../../i18n-config';
-import { Inter as FontSans } from "next/font/google"
+import { Literata, PT_Sans } from "next/font/google"
 import { cn } from "@/lib/utils"
 
 export async function generateStaticParams() {
@@ -16,10 +16,17 @@ export const metadata: Metadata = {
   description: 'A blog about occupational therapy.',
 };
 
-const fontSans = FontSans({
+const fontHeadline = Literata({
   subsets: ["latin"],
-  variable: "--font-sans",
-})
+  variable: "--font-headline",
+});
+
+const fontBody = PT_Sans({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-body",
+});
+
 
 export default function RootLayout({
   children,
@@ -29,9 +36,11 @@ export default function RootLayout({
   params: { lang: Locale };
 }>) {
   return (
-      <body className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          fontSans.variable
+    <html lang={params.lang} suppressHydrationWarning>
+       <body className={cn(
+          "min-h-screen bg-background font-body antialiased",
+          fontHeadline.variable,
+          fontBody.variable
         )}>
         <div className="relative flex min-h-screen flex-col">
           <SiteHeader lang={params.lang} />
@@ -40,5 +49,6 @@ export default function RootLayout({
         </div>
         <Toaster />
       </body>
+    </html>
   );
 }
