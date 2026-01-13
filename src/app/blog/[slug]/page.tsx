@@ -40,6 +40,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         className="mx-auto max-w-none space-y-6 text-lg text-foreground/90"
         dangerouslySetInnerHTML={{ __html: post.content }}
       />
+
+      {post.source && (
+        <div className="mt-8 pt-6 border-t border-border">
+            <h4 className="font-headline text-lg font-semibold mb-2">Source</h4>
+            <p className="text-sm text-muted-foreground italic">{post.source}</p>
+        </div>
+      )}
     </article>
   );
 }
