@@ -1,6 +1,5 @@
 import type { BlogPost } from './types';
 import { placeholderImages } from './placeholder-images';
-import { getDictionary } from './get-dictionary';
 import type { Locale } from '@/i18n-config';
 
 function findImage(id: string) {
@@ -37,25 +36,26 @@ const postMetadata = [
   },
 ];
 
-async function getTranslatedPosts(lang: Locale): Promise<BlogPost[]> {
-    const dictionary = await getDictionary(lang);
-    const blogContent = dictionary.blog.posts;
 
-    return postMetadata.map(meta => {
-        const content = blogContent[meta.slug as keyof typeof blogContent];
-        return {
-            ...meta,
-            ...content
-        };
-    }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-}
-
-
+// This function is now only used by client components.
+// It fetches the posts for a given language.
 export async function getPosts(lang: Locale, query?: string): Promise<BlogPost[]> {
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 500));
   
-  const posts = await getTranslatedPosts(lang);
+  // To get the posts, we dynamically import the dictionary for the requested locale.
+  const dictionaryModule = await import(`@/dictionaries/${lang}.json`);
+  const dictionary = dictionaryModule.default;
+  const blogContent = dictionary.blog.posts;
+
+  const posts = postMetadata.map(meta => {
+      const content = blogContent[meta.slug as keyof typeof blogContent];
+      return {
+          ...meta,
+          ...content
+      };
+  }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
 
   if (query) {
     return posts.filter(post =>
@@ -69,6 +69,20 @@ export async function getPosts(lang: Locale, query?: string): Promise<BlogPost[]
 export async function getPost(lang: Locale, slug: string): Promise<BlogPost | undefined> {
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 300));
-  const posts = await getTranslatedPosts(lang);
-  return posts.find(post => post.slug === slug);
+  
+  const dictionaryModule = await import(`@/dictionaries/${lang}.json`);
+  const dictionary = dictionaryModule.default;
+  const blogContent = dictionary.blog.posts;
+
+  const meta = postMetadata.find(post => post.slug === slug);
+  if (!meta) {
+    return undefined;
+  }
+  
+  const content = blogContent[meta.slug as keyof typeof blogContent];
+  
+  return {
+    ...meta,
+    ...content
+  };
 }

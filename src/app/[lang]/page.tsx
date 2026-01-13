@@ -12,7 +12,6 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Search, Loader2 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { usePathname } from 'next/navigation';
 import type { Dictionary } from '@/lib/get-dictionary';
 import { getDictionary } from '@/lib/get-dictionary-client';
 import type { Locale } from '@/i18n-config';
