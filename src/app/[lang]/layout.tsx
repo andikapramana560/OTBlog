@@ -3,7 +3,7 @@ import '../globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
-import { i18n, type Locale } from '../../i18n-config';
+import { i18n, type Locale } from '@/i18n-config';
 import { Literata, PT_Sans } from "next/font/google"
 import { cn } from "@/lib/utils"
 
